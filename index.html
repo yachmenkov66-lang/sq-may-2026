@@ -42,6 +42,25 @@
   .rev-row-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
   .rev-row-pct { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
+  .cancel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .cancel-card { background: var(--card); border-radius: 12px; padding: 16px 18px; border-left: 4px solid var(--muted); }
+  .cancel-card.red    { border-color: var(--red); }
+  .cancel-card.orange { border-color: var(--orange); }
+  .cancel-card.green  { border-color: var(--green); }
+  .cancel-val   { font-size: 28px; font-weight: 700; margin-bottom: 2px; }
+  .cancel-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .cancel-sub   { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .cancel-bar-wrap { background: var(--card); border-radius: 12px; padding: 20px 24px; }
+  .cancel-bar-wrap h3 { font-size: 13px; color: var(--muted); text-transform: uppercase;
+                         letter-spacing: 0.5px; margin-bottom: 16px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+  .bar-label { width: 170px; color: var(--text); flex-shrink: 0; }
+  .bar-track { flex: 1; height: 18px; background: #12151f; border-radius: 4px; overflow: hidden; }
+  .bar-fill  { height: 100%; border-radius: 4px; transition: width 0.3s; }
+  .bar-count { width: 36px; text-align: right; color: var(--muted); font-size: 12px; flex-shrink: 0; }
+  .bar-pct   { width: 40px; text-align: right; color: var(--muted); font-size: 12px; flex-shrink: 0; }
+
   .charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px; }
   .chart-card { background: var(--card); border-radius: 12px; padding: 20px; }
   .chart-card h3 { font-size: 13px; color: var(--muted); text-transform: uppercase;
@@ -137,13 +156,81 @@
   <div class="kpi green">
     <div class="kpi-label">Не пришли (no-show)</div>
     <div class="kpi-value">2</div>
-    <div class="kpi-yoy"><span class="neu">из 1,230 записей</span></div>
+    <div class="kpi-yoy"><span class="neu">из 1,696 записей</span></div>
   </div>
-  <div class="kpi">
-    <div class="kpi-label">Активных тренеров</div>
-    <div class="kpi-value">9</div>
-    <div class="kpi-yoy"><span class="neu">340.5 ч на корте</span></div>
+  <div class="kpi red">
+    <div class="kpi-label">Отмены < 4 часов</div>
+    <div class="kpi-value">126</div>
+    <div class="kpi-yoy"><span class="neg">27.0% от всех отмен</span></div>
   </div>
+</div>
+
+<!-- ─── ОТМЕНЫ ─── -->
+<h2 class="section red">Отмены — 466 удалённых записей</h2>
+
+<div class="cancel-grid">
+  <div class="cancel-card">
+    <div class="cancel-label">Всего удалено</div>
+    <div class="cancel-val">466</div>
+    <div class="cancel-sub">из 1,696 записей · 27.5%</div>
+  </div>
+  <div class="cancel-card green">
+    <div class="cancel-label">Заранее ≥ 24ч</div>
+    <div class="cancel-val" style="color:var(--green)">172</div>
+    <div class="cancel-sub">36.9% от отмен</div>
+  </div>
+  <div class="cancel-card orange">
+    <div class="cancel-label">4–24 часа</div>
+    <div class="cancel-val" style="color:var(--orange)">120</div>
+    <div class="cancel-sub">25.8% от отмен</div>
+  </div>
+  <div class="cancel-card red">
+    <div class="cancel-label">< 4 часов</div>
+    <div class="cancel-val" style="color:var(--red)">126</div>
+    <div class="cancel-sub">27.0% от отмен</div>
+  </div>
+  <div class="cancel-card">
+    <div class="cancel-label">После визита</div>
+    <div class="cancel-val">48</div>
+    <div class="cancel-sub">постфактум</div>
+  </div>
+  <div class="cancel-card">
+    <div class="cancel-label">Создано онлайн</div>
+    <div class="cancel-val">25</div>
+    <div class="cancel-sub">клиент сам записался</div>
+  </div>
+</div>
+
+<div class="cancel-bar-wrap">
+  <h3>Распределение отмен по времени до визита</h3>
+  <div class="bar-row">
+    <span class="bar-label">≥ 24 часов (заранее)</span>
+    <div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--green);"></div></div>
+    <span class="bar-count">172</span>
+    <span class="bar-pct">37%</span>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">4–24 часа</span>
+    <div class="bar-track"><div class="bar-fill" style="width:26%;background:var(--orange);"></div></div>
+    <span class="bar-count">120</span>
+    <span class="bar-pct">26%</span>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">< 4 часов</span>
+    <div class="bar-track"><div class="bar-fill" style="width:27%;background:var(--red);"></div></div>
+    <span class="bar-count">126</span>
+    <span class="bar-pct">27%</span>
+  </div>
+  <div class="bar-row">
+    <span class="bar-label">После визита</span>
+    <div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--muted);"></div></div>
+    <span class="bar-count">48</span>
+    <span class="bar-pct">10%</span>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:14px;">
+    Кто удалял: 1671 записей созданы офлайн (администратор) · 25 записей созданы онлайн (клиент).
+    Удаляют администраторы, не клиенты.
+  </p>
 </div>
 
 <!-- ─── ГРАФИКИ ТРЕНДЫ ─── -->
@@ -224,6 +311,14 @@
     <div class="insight orange">
       <strong>Уникальных клиентов 387</strong> — ▼ 16.4% YoY.
       Сезонный отток: часть постоянных клиентов на каникулах / за городом.
+    </div>
+    <div class="insight red">
+      <strong>126 отмен менее чем за 4 часа</strong> — 27.0% от всех отмен.
+      Рост к марту (79 шт). Корт стоит пустым — нужна политика штрафов или лист ожидания.
+    </div>
+    <div class="insight orange">
+      <strong>Всего 466 удалённых записей</strong> (27.5% от 1,696).
+      53% отмен — менее чем за 24 часа. Удаляют администраторы.
     </div>
     <div class="insight green">
       <strong>No-show минимален: 2</strong> из 1,226 пришедших.
